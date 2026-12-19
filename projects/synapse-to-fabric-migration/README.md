@@ -34,6 +34,7 @@ A small Azure Synapse workload (three pipelines, two Spark notebooks, a dedicate
 
 ![Tenant-scoped ingestion](diagrams/03_tenant_scoped_ingestion.svg)
 
+- **Access to the tenants.** In the real project, one multi-tenant app registration reached every client tenant. Each client agreed first; we then granted admin consent in each client's tenant through the Microsoft partner relationship (GDAP, granular delegated admin privileges), so the clients had nothing to set up; I validated the authentication before the first load. Here, `get_app_token` asks for an app-only Microsoft Graph token in one tenant (OAuth 2.0 client credentials).
 - **One tenant per run.** A run holds one tenant's token (app key from Key Vault), one tenant's rows and one tenant's write.
 - **Paging.** `fetch_all_pages` follows `@odata.nextLink` to the last page and stops with an error when a link repeats or a page limit is passed. HTTP sits behind `http_get_json`, which retries on 429 / 503 / 504; the paging code receives a `get_json(url)` function, so the tests pass a stub.
 - **Write.** Before the write, `assert_single_tenant` fails the run if any row carries another tenant. The Delta write replaces only `tenant_id = '<tenant>'`, and the tenant code is checked against `^[a-z][a-z0-9_]{1,30}$`, so the condition cannot be widened.
