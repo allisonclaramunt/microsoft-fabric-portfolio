@@ -191,7 +191,7 @@ def tenant_scoped_ingestion():
     s.container(30, 60, 730, 650, "pl_ingest_graph (daily)")
     s.container(45, 190, 700, 505, "For each tenant, 4 in parallel: nb_ingest_graph, one tenant per run", title_x=245)
     b1 = s.box(cx, 100, w, h, ["1. Lookup active tenants", "meta.graph_tenant: contoso, fabrikam"], kind="new", size=12.5)
-    b2 = s.box(cx, 235, w, h, ["2. Get the app token", "app key from the tenant's Key Vault secret"], kind="new", size=12.5)
+    b2 = s.box(cx, 235, w, h, ["2. Get the app token", "client secret from Key Vault, this tenant's token"], kind="new", size=12.5)
     b3 = s.box(cx, 330, w, h, ["3. Read every page", "follow @odata.nextLink to the last page"], kind="new", size=12.5)
     b4 = s.box(cx, 425, w, h, ["4. Flatten and stamp", "JSON to text columns, tenant_id on each row"], kind="new", size=12.5)
     s.decision(cx + w / 2, 560, 250, 84, ["5. Only this", "tenant's rows?"])
@@ -199,7 +199,7 @@ def tenant_scoped_ingestion():
     b6 = s.box(cx, 625, w, h, ["6. Replace this tenant's rows", "replaceWhere tenant_id = '<tenant>'"], kind="new", size=12.5)
 
     meta = s.db(840, 92, 330, 80, ["sqldb_meta", "meta.graph_tenant (one row per tenant)"], kind="new", size=12.5)
-    vault = s.box(840, 235, 330, h, ["Key Vault", "one app key secret per tenant"], kind="existing", size=12.5)
+    vault = s.box(840, 235, 330, h, ["Key Vault", "client secret of one multi-tenant app"], kind="existing", size=12.5)
     graph = s.box(840, 330, 330, h, ["Microsoft Graph", "/v1.0/users of Contoso or Fabrikam"], kind="existing", size=12.5)
     bronze = s.db(840, 610, 330, 84, ["lh_bronze.graph_users", "all tenants, partitioned by tenant_id"], kind="changed", size=12.5)
     b7 = s.box(800, 745, 410, h, ["7. Read through dbo.v_graph_users", "or tenant_scope.py: granted tenants only"], kind="ok", size=12.5)
@@ -208,7 +208,7 @@ def tenant_scoped_ingestion():
     right = cx + w
     s.arrow([(meta[0], 132), (right + 2, 131)], label="active rows", label_at=(600, 131))
     s.arrow([(b1[0] + w / 2, 100 + h), (b2[0] + w / 2, 235 - 2)])
-    s.arrow([(vault[0], 266), (right + 2, 266)], label="app key", label_at=(600, 266))
+    s.arrow([(vault[0], 266), (right + 2, 266)], label="client secret", label_at=(600, 266))
     s.arrow([(b2[0] + w / 2, 235 + h), (b3[0] + w / 2, 330 - 2)])
     s.arrow([(graph[0], 361), (right + 2, 361)], label="JSON pages", label_at=(600, 361))
     s.arrow([(b3[0] + w / 2, 330 + h), (b4[0] + w / 2, 425 - 2)])
@@ -288,8 +288,8 @@ def data_model():
               ["tenant_id", "key; the short code stamped on every row: contoso"],
               ["tenant_name", "Contoso, Fabrikam, Northwind"],
               ["directory_id", "Entra directory (tenant) id: a placeholder"],
-              ["app_id", "client id of the app registration: a placeholder"],
-              ["secret_name", "Key Vault secret with the app key (never the key)"],
+              ["app_id", "client id of the one multi-tenant app"],
+              ["secret_name", "Key Vault secret name (never the secret)"],
               ["is_active", "1 = loaded daily; northwind is 0 (not yet)"]]
     users = [["lh_bronze.graph_users", "every tenant in one Delta table"],
              ["tenant_id", "first column; stamped on every row"],
@@ -323,8 +323,8 @@ def data_model():
     finish(s, "04_data_model.svg", [
         "A: one row per object of the Synapse export, by wave. Automatic = the converters write it; manual = a person "
         "rewrites it, guided by tsql_compat.py or the review lists.",
-        "B: the tables of the Graph ingestion (graph-ingestion/sql). The ids are all-zero placeholders; the app key "
-        "itself is never stored."])
+        "B: the tables of the Graph ingestion (graph-ingestion/sql). The ids are all-zero placeholders; the client "
+        "secret itself is never stored."])
 
 
 # ---------------------------------------------------------------- 05 folder map
@@ -364,7 +364,7 @@ def folder_map():
     s.arrow([(770, rows_y[3] + h / 2), (858, rows_y[3] + h / 2)], dashed=True)
 
     # Second half: Graph ingestion, fake data, tests
-    s.container(25, 620, 320, 290, "graph-ingestion/ : the second half")
+    s.container(25, 620, 320, 290, "graph-ingestion/ : a separate project")
     graph = [["fabric/", "pl_ingest_graph and", "nb_ingest_graph"],
              ["sql/", "meta.graph_tenant; the view", "dbo.v_graph_users"],
              ["tenant_scope.py", "one granted tenant per read;", "else CrossTenantError"]]
@@ -482,7 +482,7 @@ def architecture():
     # The Graph ingestion
     s.db(30, 632, 210, 80, ["sqldb_meta", "meta.graph_tenant"], kind="existing", size=12)
     card(s, 30, 730, 210, 56, ["Microsoft Graph", "/v1.0/users per tenant"], kind="existing")
-    card(s, 30, 800, 210, 56, ["Key Vault", "one app key per tenant"], kind="existing")
+    card(s, 30, 800, 210, 56, ["Key Vault", "one client secret, one app"], kind="existing")
     s.container(280, 600, 510, 270, "pl_ingest_graph (daily; its steps: diagram 03)")
     card(s, 300, 640, 190, 64, ["Lookup active tenants", "meta.graph_tenant"])
     s.container(515, 625, 255, 230, "For each tenant, 4 in parallel")
@@ -491,7 +491,7 @@ def architecture():
     s.arrow([(240, 672), (298, 672)])
     s.arrow([(490, 672), (533, 672)])
     s.arrow([(240, 758), (533, 758)], label="JSON pages", label_at=(390, 752))
-    s.arrow([(240, 828), (642, 828), (642, 802)], label="app key", label_at=(390, 822))
+    s.arrow([(240, 828), (642, 828), (642, 802)], label="client secret", label_at=(390, 822))
     s.db(840, 650, 370, 80, ["lh_bronze.graph_users", "all tenants; tenant_id on every row"], kind="changed", size=12)
     card(s, 840, 770, 370, 60, ["dbo.v_graph_users", "readers see their granted tenants only"], kind="ok")
     s.arrow([(750, 690), (838, 690)])
@@ -659,7 +659,30 @@ def tsql_and_parity():
         "the planted one; the sum check points to the same customer."])
 
 
+# ---------------------------------------------------------------- 00 the two banners at the top of the README
+
+def banner(name, fill, small, big, action):
+    """One clickable banner: a small question, a large title and what a click does."""
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img">'
+           '<rect x="4" y="4" width="1192" height="182" rx="16" fill="%s"/>'
+           '<g font-family="Segoe UI, Arial, sans-serif" fill="#ffffff">'
+           '<text x="44" y="58" font-size="26">%s</text>'
+           '<text x="44" y="110" font-size="42" font-weight="700">%s</text>'
+           '<text x="44" y="156" font-size="26" font-weight="600">%s</text></g>'
+           '<path d="M1090,58 L1132,95 L1090,132" fill="none" stroke="#ffffff" stroke-width="10" '
+           'stroke-linecap="round" stroke-linejoin="round"/></svg>\n') % (fill, small, big, action)
+    (OUT / name).write_text(svg, encoding="utf-8")
+
+
+def banners():
+    banner("00_go_to_graph.svg", "#0d47a1", "Looking for the 89-tenant project?",
+           "Multi-tenant Microsoft Graph ingestion", "Go to the Graph ingestion project")
+    banner("00_stay_on_migration.svg", "#455a64", "Looking for the migration project?",
+           "Synapse to Microsoft Fabric migration", "You are in the right place: keep reading")
+
+
 if __name__ == "__main__":
+    banners()
     current_vs_target()
     migration_steps()
     tenant_scoped_ingestion()
@@ -669,4 +692,4 @@ if __name__ == "__main__":
     architecture()
     conversion_rules()
     tsql_and_parity()
-    print("wrote 9 SVG files to", OUT)
+    print("wrote 11 SVG files to", OUT)

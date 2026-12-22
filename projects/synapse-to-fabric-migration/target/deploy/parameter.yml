@@ -55,7 +55,7 @@ find_replace:
       QA: "<sqldb_meta connection id QA>"
       PROD: "<sqldb_meta connection id PROD>"
 
-  # Key Vault with the Graph app keys (one secret per tenant)
+  # Key Vault with the client secret of the multi-tenant Graph app
   - find_value: "<key-vault-url>"
     replace_value:
       DEV: "<key vault URL DEV>"

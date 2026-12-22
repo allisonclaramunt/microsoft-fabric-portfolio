@@ -1,12 +1,18 @@
-# Synapse to Fabric migration toolkit, plus multi-tenant Graph ingestion
+[![Looking for the 89-tenant Microsoft Graph ingestion? Go to that project](diagrams/00_go_to_graph.svg)](graph-ingestion/README.md)
+
+[![Looking for the Synapse to Fabric migration? Keep reading](diagrams/00_stay_on_migration.svg)](#1-at-a-glance)
+
+# Synapse to Fabric migration toolkit, and a separate project: multi-tenant Graph ingestion
 
 A small Azure Synapse workload moved to Microsoft Fabric with plain-Python tools, and Microsoft Graph data for several tenants loaded into one Bronze table, scoped to one tenant per run and per read.
 
-From my work: rebuilt from a Synapse to Microsoft Fabric migration I delivered, and from the multi-tenant Microsoft Graph ingestion I led for an AI agent platform.
+From my work: rebuilt from a Synapse to Microsoft Fabric migration I delivered, and, as a separate project, from the multi-tenant Microsoft Graph ingestion I led for an AI agent platform.
+
+**Two projects in this folder.** The Graph ingestion was not part of the migration. It has its own README: [graph-ingestion/](graph-ingestion/README.md).
 
 Client code and data are confidential, so every name, number and row here is invented.
 
-A small Azure Synapse workload (three pipelines, two Spark notebooks, a dedicated SQL pool) is moved to Microsoft Fabric with plain-Python tools: an inventory that grades every object, converters for pipelines and notebooks that list what they cannot convert, a T-SQL compatibility check for the dedicated pool, and a parity check that compares the old and new outputs. The second half of the project loads Microsoft Graph data for several tenants into one Bronze table, with every row stamped with its tenant and every read scoped to one granted tenant.
+A small Azure Synapse workload (three pipelines, two Spark notebooks, a dedicated SQL pool) is moved to Microsoft Fabric with plain-Python tools: an inventory that grades every object, converters for pipelines and notebooks that list what they cannot convert, a T-SQL compatibility check for the dedicated pool, and a parity check that compares the old and new outputs. The Graph ingestion loads Microsoft Graph data for several tenants into one Bronze table, with every row stamped with its tenant and every read scoped to one granted tenant.
 
 ## 1 At a glance
 
@@ -22,7 +28,7 @@ A small Azure Synapse workload (three pipelines, two Spark notebooks, a dedicate
 
 - **`pl_daily_sales` is the parent:** run date, then `pl_copy_erp_to_raw` per ERP table (Copy into the raw container, which `lh_bronze/Files/raw` reaches through a OneLake shortcut), then `pl_transform_tables`, then the load procedure on `wh_sales`.
 - **`wh_sales` reads `lh_silver` directly** by cross-database queries (`lh_silver.dbo.kna1`, `lh_silver.dbo.sales_items`), so the external table and the staging write of the Synapse version are no longer needed.
-- **`pl_ingest_graph`** runs `nb_ingest_graph` once per active tenant of `meta.graph_tenant`, a control table (control tables are rows in a metadata database that tell the pipelines what to do), 4 in parallel, into `lh_bronze.graph_users`; people read it through `dbo.v_graph_users`.
+- **`pl_ingest_graph`** (the separate Graph project) runs `nb_ingest_graph` once per active tenant of `meta.graph_tenant`, a control table (control tables are rows in a metadata database that tell the pipelines what to do), 4 in parallel, into `lh_bronze.graph_users`; people read it through `dbo.v_graph_users`.
 
 ## 3 How a run works
 
@@ -35,7 +41,7 @@ A small Azure Synapse workload (three pipelines, two Spark notebooks, a dedicate
 ![Tenant-scoped ingestion](diagrams/03_tenant_scoped_ingestion.svg)
 
 - **Access to the tenants.** In the real project, one multi-tenant app registration reached every client tenant. Each client agreed first; we then granted admin consent in each client's tenant through the Microsoft partner relationship (GDAP, granular delegated admin privileges), so the clients had nothing to set up; I validated the authentication before the first load. Here, `get_app_token` asks for an app-only Microsoft Graph token in one tenant (OAuth 2.0 client credentials).
-- **One tenant per run.** A run holds one tenant's token (app key from Key Vault), one tenant's rows and one tenant's write.
+- **One tenant per run.** A run holds one tenant's token (client secret from Key Vault), one tenant's rows and one tenant's write.
 - **Paging.** `fetch_all_pages` follows `@odata.nextLink` to the last page and stops with an error when a link repeats or a page limit is passed. HTTP sits behind `http_get_json`, which retries on 429 / 503 / 504; the paging code receives a `get_json(url)` function, so the tests pass a stub.
 - **Write.** Before the write, `assert_single_tenant` fails the run if any row carries another tenant. The Delta write replaces only `tenant_id = '<tenant>'`, and the tenant code is checked against `^[a-z][a-z0-9_]{1,30}$`, so the condition cannot be widened.
 - **Read.** People read `dbo.v_graph_users`, which returns a row only when `dbo.tenant_access` grants the caller that row's tenant; they get no rights on the tables. From Python, `tenant_scope.scoped_query` builds a parameterized query for one granted tenant and refuses any other with `CrossTenantError`.
@@ -80,7 +86,7 @@ cd projects\synapse-to-fabric-migration
 
 - **[current/](current/) is the Synapse workspace export to migrate:** a fictitious workload written for this project. The ARM template holds the workspace, the dedicated SQL pool `sqldw_sales`, the Spark pool `sp_medium` and the linked services `ls_azure_sql_erp` and `ls_adls_lake`, with every stage value as a parameter. The pool T-SQL has an external table over the raw Parquet, `DISTRIBUTION = HASH / ROUND_ROBIN / REPLICATE`, `CLUSTERED COLUMNSTORE INDEX`, `IDENTITY`, a materialized view, and a load procedure with CTAS and the PDW request views.
 - **[migration/](migration/) holds the tools and what they write; [target/](target/) is what Fabric gets:** the converter output in Fabric git format, unchanged (3 DataPipelines, 2 Notebooks), the hand-written Warehouse T-SQL for `wh_sales`, and the deployment parameters.
-- **[graph-ingestion/](graph-ingestion/)** holds the second half; **[data/](data/)** the fake data: old (Synapse) and new (Fabric) extracts of `fact_sales` and `dim_customer` with one planted difference, and fake Graph `users` pages (two pages for Contoso, linked by `@odata.nextLink`, one for Fabrikam).
+- **[graph-ingestion/](graph-ingestion/)** is the separate Graph project, with its own README; **[data/](data/)** the fake data: old (Synapse) and new (Fabric) extracts of `fact_sales` and `dim_customer` with one planted difference, and fake Graph `users` pages (two pages for Contoso, linked by `@odata.nextLink`, one for Fabrikam).
 
 ## 7 How it is tested
 

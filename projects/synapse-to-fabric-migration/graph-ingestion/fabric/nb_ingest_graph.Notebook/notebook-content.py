@@ -24,7 +24,7 @@
 # only ever holds the token, the rows and the write of a single tenant.
 # 
 # **Steps**
-# 1. Get an app token for the tenant (client credentials; the app key comes from Key Vault).
+# 1. Get an app token for the tenant (client credentials; the client secret comes from Key Vault).
 # 2. Read every page: follow `@odata.nextLink` until the last page.
 # 3. Flatten each JSON record into one row of text columns.
 # 4. Stamp `tenant_id` on every row, check that no row of another tenant slipped in.
@@ -37,8 +37,8 @@
 # |---|---|---|
 # | `tenant_id` | `contoso` | Short code of the tenant, stamped on every row |
 # | `directory_id` | all-zero placeholder | The tenant's Entra directory id |
-# | `app_id` | all-zero placeholder | Client id of the app registration in that tenant |
-# | `secret_name` | `graph-app-contoso` | Key Vault secret holding the app key |
+# | `app_id` | all-zero placeholder | Client id of the multi-tenant app registration, the same for every tenant |
+# | `secret_name` | `graph-ingestion-app` | Key Vault secret holding the client secret of that app |
 # | `key_vault_url` | `<key-vault-url>` | Key Vault URL, bound per stage by `parameter.yml` |
 # | `resource` | `users` | Graph resource under `/v1.0/` |
 # | `page_size` | `100` | `$top` of each page |
@@ -48,7 +48,7 @@
 tenant_id = "contoso"
 directory_id = "00000000-0000-0000-0000-0000000040d1"
 app_id = "00000000-0000-0000-0000-0000000040f1"
-secret_name = "graph-app-contoso"
+secret_name = "graph-ingestion-app"
 key_vault_url = "<key-vault-url>"
 resource = "users"
 page_size = 100
@@ -247,12 +247,12 @@ def replace_condition(tenant_id):
 # CELL ********************
 
 # fabric-only
-def get_app_token(directory_id, app_id, app_key):
+def get_app_token(directory_id, app_id, client_secret):
     """App-only token for Microsoft Graph in one tenant (client credentials flow)."""
     body = urllib.parse.urlencode({
         "grant_type": "client_credentials",
         "client_id": app_id,
-        "client_secret": app_key,
+        "client_secret": client_secret,
         "scope": "https://graph.microsoft.com/.default",
     }).encode("utf-8")
     url = "https://login.microsoftonline.com/%s/oauth2/v2.0/token" % directory_id
@@ -260,8 +260,8 @@ def get_app_token(directory_id, app_id, app_key):
         return json.loads(response.read().decode("utf-8"))["access_token"]
 
 
-app_key = notebookutils.credentials.getSecret(key_vault_url, secret_name)
-token = get_app_token(directory_id, app_id, app_key)
+client_secret = notebookutils.credentials.getSecret(key_vault_url, secret_name)
+token = get_app_token(directory_id, app_id, client_secret)
 
 # METADATA ********************
 
