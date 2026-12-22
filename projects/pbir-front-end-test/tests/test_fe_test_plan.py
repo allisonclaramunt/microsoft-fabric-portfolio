@@ -25,13 +25,13 @@ def test_slicer_cases_per_page_follow_n_n_pairs_and_all(fe, clean_report):
 def test_the_pairs_of_one_page(fe, clean_report):
     pairs = [item["item"] for item in fe.slicer_cases(clean_report)
              if item["kind"] == "slicer_pair" and item["page"] == "output_overview"]
-    assert pairs == ["slc_plant + slc_year", "slc_plant + slc_work_centre_group", "slc_year + slc_work_centre_group"]
+    assert pairs == ["slc_plant + slc_year", "slc_plant + slc_work_centre_cluster", "slc_year + slc_work_centre_cluster"]
 
 
 def test_all_slicers_together_lists_every_slicer_of_the_page(fe, clean_report):
     together = [item for item in fe.slicer_cases(clean_report) if item["kind"] == "slicers_all"]
     assert [(item["page"], item["item"]) for item in together] == [
-        ("output_overview", "slc_plant + slc_year + slc_work_centre_group"),
+        ("output_overview", "slc_plant + slc_year + slc_work_centre_cluster"),
         ("plan_vs_actual", "slc_plant + slc_year + slc_work_centre + slc_material"),
     ]
 

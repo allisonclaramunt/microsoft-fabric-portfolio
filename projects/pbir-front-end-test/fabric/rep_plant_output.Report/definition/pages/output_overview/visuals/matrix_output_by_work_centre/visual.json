@@ -23,11 +23,11 @@
                       "Entity": "dim_work_centre"
                     }
                   },
-                  "Property": "work_centre_group"
+                  "Property": "work_centre_cluster"
                 }
               },
-              "queryRef": "dim_work_centre.work_centre_group",
-              "nativeQueryRef": "work_centre_group"
+              "queryRef": "dim_work_centre.work_centre_cluster",
+              "nativeQueryRef": "work_centre_cluster"
             },
             {
               "field": {
@@ -105,7 +105,7 @@
         "levels": [
           {
             "queryRefs": [
-              "dim_work_centre.work_centre_group"
+              "dim_work_centre.work_centre_cluster"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -116,7 +116,7 @@
                       "Entity": "dim_work_centre"
                     }
                   },
-                  "Property": "work_centre_group"
+                  "Property": "work_centre_cluster"
                 }
               }
             ],

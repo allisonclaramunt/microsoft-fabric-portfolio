@@ -79,7 +79,7 @@
 <text x="945.0" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">work centre (CRHD.ARBPL)</text>
 <line x1="708" y1="544" x2="1182" y2="544" stroke="#2e7d32" stroke-width="1"/>
 <text x="712" y="560" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">work_centre_name</text>
-<text x="852" y="560" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">work_centre_group</text>
+<text x="852" y="560" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">work_centre_cluster</text>
 <text x="30" y="624" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Solid arrows = page buttons on home; dashed = each bookmark to the page it opens. Every page also has a Home button (not drawn).</text>
 <text x="30" y="642" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The model: one fact and four dimensions on the Gold lakehouse; the report binds to it by relative path.</text>
 <text x="30" y="674" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>

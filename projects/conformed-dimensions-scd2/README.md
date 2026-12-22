@@ -31,7 +31,7 @@ The term comes from **Kimball's framework** for dimensional modelling (Kimball a
 
 - **`nb_lib_dimensions`**: the shared function library, loaded with `%run`. Each function does one job: read the business key from the control table, hash the member and version keys, build SCD Type 2 versions, cut time slices, harmonise two SAP source systems, pick a text language, add the -1 / -2 members, link another dimension, run the DQ checks.
 - **`nb_template_dimension`**: the template a dimension is copied from. Parameters, a placeholder guard, standard blocks, optional blocks, `FILL IN` blocks and guidance cells to delete in the copy.
-- **`nb_dim_country`** is a copy for SAP T005, with the text block switched on (T005T, with text history). It runs first. **`nb_dim_customer`** is a copy for SAP KNA1, with the text block deleted and a link to the country.
+- **`nb_build_dim_country`** is a copy for SAP T005, with the text block switched on (T005T, with text history). It runs first. **`nb_build_dim_customer`** is a copy for SAP KNA1, with the text block deleted and a link to the country.
 - **Key plus code:** the customer dimension carries the country as its key plus its code (`CountryKey`, `LAND1`), Kimball's outrigger. The country name stays in the country dimension, so the T005T texts and the language rule live there.
 
 The Mermaid version is in [diagram.md](diagram.md). The pictures are drawn by [diagrams/source/diagrams.py](diagrams/source/diagrams.py).

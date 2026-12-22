@@ -36,7 +36,7 @@
 <rect x="450" y="148" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
 <text x="458" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">source_column</text>
 <rect x="600" y="148" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
-<text x="608" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SAP field: VV216</text>
+<text x="608" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SAP field: VV716</text>
 <rect x="450" y="181" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
 <text x="458" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">silver_column</text>
 <rect x="600" y="181" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
@@ -44,7 +44,7 @@
 <rect x="450" y="214" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
 <text x="458" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238"></text>
 <rect x="600" y="214" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
-<text x="608" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">e.g. not_set_VV216</text>
+<text x="608" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">e.g. unlabelled_VV716</text>
 <text x="870" y="70.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">meta.kpi_field (03)</text>
 <rect x="870" y="82" width="130" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
 <text x="878" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Column</text>
@@ -65,7 +65,7 @@
 <rect x="870" y="214" width="130" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
 <text x="878" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sap_field</text>
 <rect x="1000" y="214" width="200" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
-<text x="1008" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">VV216 (a code)</text>
+<text x="1008" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">VV716 (a code)</text>
 <rect x="870" y="247" width="130" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
 <text x="878" y="265" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sign</text>
 <rect x="1000" y="247" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
@@ -102,7 +102,7 @@
 <text x="48" y="616" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Silver columns</text>
 <rect x="190" y="598" width="640" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
 <text x="198" y="616" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every Silver column of both SAP systems, raw:</text>
-<text x="198" y="633" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">components_VV210 (SYS_A), not_set_VV216 (SYS_B), ...</text>
+<text x="198" y="633" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">components_VV710 (SYS_A), unlabelled_VV716 (SYS_B), ...</text>
 <rect x="830" y="598" width="370" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
 <text x="838" y="616" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_silver, unchanged</text>
 <rect x="40" y="648" width="150" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>

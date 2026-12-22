@@ -9,7 +9,7 @@
 
 # MARKDOWN ********************
 
-# # nb_dim_customer
+# # nb_build_dim_customer
 # The Gold customer dimension, built from `nb_template_dimension`.
 # 
 # - **Grain:** SAP customer master KNA1, one member per customer number (KNA1.KUNNR), leading zeros kept.

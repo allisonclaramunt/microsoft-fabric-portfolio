@@ -52,9 +52,9 @@ table fact_inventory_position
 		formatString: #,0.00
 		displayFolder: Inventory
 
-	/// TRUE for one material in one plant: a unit price has a meaning only there (each plant has its own price and currency).
+	/// TRUE for a single material and plant: a unit price has a meaning only there (each plant has its own price and currency).
 	/// This is the expensive check: it counts the plants of the row's inventory rows.
-	measure 'One Material In One Plant' =
+	measure 'Single Material And Plant' =
 			HASONEVALUE ( dim_material[material_key] )
 			    && CALCULATE ( DISTINCTCOUNT ( fact_inventory_position[plant_key] ) ) = 1
 		isHidden
@@ -63,34 +63,34 @@ table fact_inventory_position
 	/// BEFORE. Moving price per unit, local currency, on the last day that has a price. A price of 0 is no price.
 	/// Slow: the expensive check runs first, on every row, also where there is no price; the last day is searched per row.
 	measure 'Moving Price Local (before)' =
-			VAR IsOneMaterialInOnePlant = [One Material In One Plant]
+			VAR IsSingleMaterialAndPlant = [Single Material And Plant]
 			VAR PriceOnLastPricedDay =
 			    CALCULATE (
 			        MAX ( fact_inventory_position[moving_price_local] ),
 			        LASTNONBLANK ( dim_date[date_key], CALCULATE ( SUM ( fact_inventory_position[moving_price_local] ) ) )
 			    )
 			RETURN
-			    IF ( IsOneMaterialInOnePlant && PriceOnLastPricedDay > 0, PriceOnLastPricedDay )
+			    IF ( IsSingleMaterialAndPlant && PriceOnLastPricedDay > 0, PriceOnLastPricedDay )
 		formatString: #,0.00
 		displayFolder: Inventory\Before (slow)
 
 	/// BEFORE. Moving price on the first snapshot day. Same slow order: the check first, then the price.
 	measure 'Moving Price Local Start (before)' =
-			VAR IsOneMaterialInOnePlant = [One Material In One Plant]
+			VAR IsSingleMaterialAndPlant = [Single Material And Plant]
 			VAR FirstDay = [First Snapshot Day]
 			VAR PriceOnFirstDay =
 			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = FirstDay )
 			RETURN
-			    IF ( IsOneMaterialInOnePlant && PriceOnFirstDay > 0, PriceOnFirstDay )
+			    IF ( IsSingleMaterialAndPlant && PriceOnFirstDay > 0, PriceOnFirstDay )
 		formatString: #,0.00
 		displayFolder: Inventory\Before (slow)
 
 	/// BEFORE. Price change in % of the first day's price. Calls both price measures, so the expensive check runs twice per row.
 	measure 'Moving Price Change % (before)' =
-			VAR PriceStart = [Moving Price Local Start (before)]
-			VAR PriceEnd = [Moving Price Local (before)]
+			VAR OpeningPrice = [Moving Price Local Start (before)]
+			VAR ClosingPrice = [Moving Price Local (before)]
 			RETURN
-			    IF ( NOT ISBLANK ( PriceStart ) && NOT ISBLANK ( PriceEnd ), DIVIDE ( PriceEnd - PriceStart, PriceStart ) )
+			    IF ( NOT ISBLANK ( OpeningPrice ) && NOT ISBLANK ( ClosingPrice ), DIVIDE ( ClosingPrice - OpeningPrice, OpeningPrice ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Inventory\Before (slow)
 
@@ -104,7 +104,7 @@ table fact_inventory_position
 			VAR PriceOnLastDay =
 			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = LastDay )
 			RETURN
-			    IF ( PriceOnLastDay > 0, IF ( [One Material In One Plant], PriceOnLastDay ) )
+			    IF ( PriceOnLastDay > 0, IF ( [Single Material And Plant], PriceOnLastDay ) )
 		formatString: #,0.00
 		displayFolder: Inventory
 
@@ -114,7 +114,7 @@ table fact_inventory_position
 			VAR PriceOnFirstDay =
 			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = FirstDay )
 			RETURN
-			    IF ( PriceOnFirstDay > 0, IF ( [One Material In One Plant], PriceOnFirstDay ) )
+			    IF ( PriceOnFirstDay > 0, IF ( [Single Material And Plant], PriceOnFirstDay ) )
 		formatString: #,0.00
 		displayFolder: Inventory
 
@@ -123,12 +123,12 @@ table fact_inventory_position
 	measure 'Moving Price Change %' =
 			VAR FirstDay = [First Snapshot Day]
 			VAR LastDay = [Last Snapshot Day]
-			VAR PriceStart =
+			VAR OpeningPrice =
 			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = FirstDay )
-			VAR PriceEnd =
+			VAR ClosingPrice =
 			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = LastDay )
 			RETURN
-			    IF ( PriceStart > 0 && PriceEnd > 0, IF ( [One Material In One Plant], DIVIDE ( PriceEnd - PriceStart, PriceStart ) ) )
+			    IF ( OpeningPrice > 0 && ClosingPrice > 0, IF ( [Single Material And Plant], DIVIDE ( ClosingPrice - OpeningPrice, OpeningPrice ) ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Inventory
 
@@ -192,12 +192,12 @@ table fact_inventory_position
 			    IF (
 			        NOT ISFILTERED ( value_change_band ),
 			        1,
-			        VAR HadStock =
+			        VAR StockHeld =
 			            NOT ISEMPTY ( CALCULATETABLE ( fact_inventory_position, KEEPFILTERS ( fact_inventory_position[has_stock] = TRUE () ) ) )
-			        VAR Change = IF ( HadStock, [Stock Value Change EUR], 0 )
-			        VAR PickedBlank = NOT ISEMPTY ( FILTER ( value_change_band, value_change_band[band_kind] = "blank" ) )
-			        VAR PickedZero = NOT ISEMPTY ( FILTER ( value_change_band, value_change_band[band_kind] = "zero" ) )
-			        VAR InPickedRange =
+			        VAR Change = IF ( StockHeld, [Stock Value Change EUR], 0 )
+			        VAR ChoseBlank = NOT ISEMPTY ( FILTER ( value_change_band, value_change_band[band_kind] = "blank" ) )
+			        VAR ChoseZero = NOT ISEMPTY ( FILTER ( value_change_band, value_change_band[band_kind] = "zero" ) )
+			        VAR InChosenBand =
 			            NOT ISEMPTY (
 			                FILTER (
 			                    value_change_band,
@@ -207,7 +207,7 @@ table fact_inventory_position
 			                )
 			            )
 			        VAR IsInPickedBand =
-			            IF ( ISBLANK ( Change ), PickedBlank, IF ( Change = 0, PickedZero, InPickedRange ) )
+			            IF ( ISBLANK ( Change ), ChoseBlank, IF ( Change = 0, ChoseZero, InChosenBand ) )
 			        RETURN
 			            IF ( IsInPickedBand, 1 )
 			    )
@@ -224,9 +224,9 @@ table fact_inventory_position
 			        NOT ISFILTERED ( price_change_band ),
 			        1,
 			        VAR Change = [Moving Price Change %]
-			        VAR PickedBlank = NOT ISEMPTY ( FILTER ( price_change_band, price_change_band[band_kind] = "blank" ) )
-			        VAR PickedZero = NOT ISEMPTY ( FILTER ( price_change_band, price_change_band[band_kind] = "zero" ) )
-			        VAR InPickedRange =
+			        VAR ChoseBlank = NOT ISEMPTY ( FILTER ( price_change_band, price_change_band[band_kind] = "blank" ) )
+			        VAR ChoseZero = NOT ISEMPTY ( FILTER ( price_change_band, price_change_band[band_kind] = "zero" ) )
+			        VAR InChosenBand =
 			            NOT ISEMPTY (
 			                FILTER (
 			                    price_change_band,
@@ -236,7 +236,7 @@ table fact_inventory_position
 			                )
 			            )
 			        VAR IsInPickedBand =
-			            IF ( ISBLANK ( Change ), PickedBlank, IF ( Change = 0, PickedZero, InPickedRange ) )
+			            IF ( ISBLANK ( Change ), ChoseBlank, IF ( Change = 0, ChoseZero, InChosenBand ) )
 			        RETURN
 			            IF ( IsInPickedBand, 1 )
 			    )

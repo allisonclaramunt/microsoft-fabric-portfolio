@@ -40,7 +40,7 @@ def load_library(load_notebook):
 def load_with_library(load_notebook, item_name):
     """Load a dimension notebook with the library's names already defined, as %run does in Fabric.
 
-    Example: nb = load_with_library(load_notebook, "nb_dim_customer.Notebook")
+    Example: nb = load_with_library(load_notebook, "nb_build_dim_customer.Notebook")
     """
     library = load_library(load_notebook)
     return load_notebook(FABRIC_DIR / item_name, **vars(library))
@@ -48,7 +48,7 @@ def load_with_library(load_notebook, item_name):
 
 def build_country(spark, load_notebook):
     """Build the sample country dimension from the CSV files."""
-    nb = load_with_library(load_notebook, "nb_dim_country.Notebook")
+    nb = load_with_library(load_notebook, "nb_build_dim_country.Notebook")
     column_map = read_sample_csv(spark, "meta_column_map.csv")
     t005_sys_a = read_sample_csv(spark, "t005_sys_a.csv")
     t005_sys_b = read_sample_csv(spark, "t005_sys_b.csv")
@@ -58,7 +58,7 @@ def build_country(spark, load_notebook):
 
 def build_customer(spark, load_notebook, country_dimension):
     """Build the sample customer dimension from the CSV files and the country dimension."""
-    nb = load_with_library(load_notebook, "nb_dim_customer.Notebook")
+    nb = load_with_library(load_notebook, "nb_build_dim_customer.Notebook")
     column_map = read_sample_csv(spark, "meta_column_map.csv")
     kna1_sys_a = read_sample_csv(spark, "kna1_sys_a.csv")
     kna1_sys_b = read_sample_csv(spark, "kna1_sys_b.csv")

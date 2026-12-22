@@ -17,7 +17,7 @@ def test_old_version_works_before_the_rename(silver, old_transform, transform_nb
     old, _ = old_transform(df, kpi_rows, "SYS_B")
     new, _ = transform_nb.transform_profitability(df, kpi_rows, "SYS_B")
     assert by_key(old, "material_costs") == by_key(new, "material_costs")
-    # one full row, by hand: -(VV210 + ... + VV220) of document 0000500001, group currency
+    # one full row, by hand: -(VV710 + ... + VV720) of document 0000500001, group currency
     assert by_key(new, "material_costs")[("0000500001", "01")] == Decimal("-750.93")
 
 

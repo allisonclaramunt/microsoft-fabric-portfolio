@@ -6,7 +6,7 @@ CREATE TABLE meta.kpi_field (
     kpi_name      varchar(50) NOT NULL,  -- ex_factory_sales, material_costs, raw_material_costs, production_costs, fixed_production_costs
     source_system varchar(10) NOT NULL,
     sap_table     varchar(30) NOT NULL,
-    sap_field     varchar(30) NOT NULL,  -- SAP field code, e.g. VV216 (never a Silver name)
+    sap_field     varchar(30) NOT NULL,  -- SAP field code, e.g. VV716 (never a Silver name)
     sign          smallint    NOT NULL CONSTRAINT ck_kpi_field_sign CHECK (sign IN (-1, 1)),
     is_active     bit         NOT NULL DEFAULT 1,
     CONSTRAINT pk_kpi_field PRIMARY KEY (kpi_name, source_system, sap_field)
@@ -14,32 +14,32 @@ CREATE TABLE meta.kpi_field (
 GO
 
 INSERT INTO meta.kpi_field (kpi_name, source_system, sap_table, sap_field, sign) VALUES
-    ('ex_factory_sales', 'SYS_A', 'CE1OC01', 'VV010', 1),
-    ('ex_factory_sales', 'SYS_B', 'CE1OC02', 'VV010', 1),
-    ('material_costs', 'SYS_A', 'CE1OC01', 'VV200', -1),
-    ('material_costs', 'SYS_A', 'CE1OC01', 'VV205', -1),
-    ('material_costs', 'SYS_A', 'CE1OC01', 'VV210', -1),
-    ('material_costs', 'SYS_A', 'CE1OC01', 'VV215', -1),
-    ('material_costs', 'SYS_A', 'CE1OC01', 'VV290', 1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV210', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV211', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV212', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV213', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV214', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV215', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV216', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV217', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV218', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV219', -1),
-    ('material_costs', 'SYS_B', 'CE1OC02', 'VV220', -1),
-    ('raw_material_costs', 'SYS_A', 'CE1OC01', 'VV200', -1),
-    ('raw_material_costs', 'SYS_A', 'CE1OC01', 'VV205', -1),
-    ('raw_material_costs', 'SYS_B', 'CE1OC02', 'VV212', -1),
-    ('raw_material_costs', 'SYS_B', 'CE1OC02', 'VV215', -1),
-    ('production_costs', 'SYS_A', 'CE1OC01', 'VV300', -1),
-    ('fixed_production_costs', 'SYS_A', 'CE1OC01', 'VV310', -1),
-    ('production_costs', 'SYS_B', 'CE1OC02', 'VV300', -1),
-    ('fixed_production_costs', 'SYS_B', 'CE1OC02', 'VV310', -1);
+    ('ex_factory_sales', 'SYS_A', 'CE1OC01', 'VV610', 1),
+    ('ex_factory_sales', 'SYS_B', 'CE1OC02', 'VV610', 1),
+    ('material_costs', 'SYS_A', 'CE1OC01', 'VV700', -1),
+    ('material_costs', 'SYS_A', 'CE1OC01', 'VV705', -1),
+    ('material_costs', 'SYS_A', 'CE1OC01', 'VV710', -1),
+    ('material_costs', 'SYS_A', 'CE1OC01', 'VV715', -1),
+    ('material_costs', 'SYS_A', 'CE1OC01', 'VV790', 1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV710', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV711', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV712', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV713', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV714', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV715', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV716', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV717', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV718', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV719', -1),
+    ('material_costs', 'SYS_B', 'CE1OC02', 'VV720', -1),
+    ('raw_material_costs', 'SYS_A', 'CE1OC01', 'VV700', -1),
+    ('raw_material_costs', 'SYS_A', 'CE1OC01', 'VV705', -1),
+    ('raw_material_costs', 'SYS_B', 'CE1OC02', 'VV712', -1),
+    ('raw_material_costs', 'SYS_B', 'CE1OC02', 'VV715', -1),
+    ('production_costs', 'SYS_A', 'CE1OC01', 'VV800', -1),
+    ('fixed_production_costs', 'SYS_A', 'CE1OC01', 'VV810', -1),
+    ('production_costs', 'SYS_B', 'CE1OC02', 'VV800', -1),
+    ('fixed_production_costs', 'SYS_B', 'CE1OC02', 'VV810', -1);
 GO
 
 -- The same three rules as the notebook, one step earlier, on the control rows themselves:

@@ -33,7 +33,7 @@ source_system = "SYS_A"
 def silver_column_name(description, sap_field):
     """The Silver name of a SAP value field: a description plus the field code.
 
-    Example: silver_column_name("material direct", "VV301") -> "material_direct_VV301"
+    Example: silver_column_name("material direct", "VV801") -> "material_direct_VV801"
     """
     return "%s_%s" % (description.strip().lower().replace(" ", "_"), sap_field.upper())
 

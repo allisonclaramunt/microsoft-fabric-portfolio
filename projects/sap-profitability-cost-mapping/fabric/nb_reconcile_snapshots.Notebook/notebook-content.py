@@ -286,9 +286,9 @@ def field_value(row, columns, sap_field):
     """The row's value of one SAP field, found by the code at the end of the column names.
 
     The Gold fact holds both SAP source systems, so a code can have one column per system
-    (components_VV210 for SYS_A, raw_material_other_VV210 for SYS_B); the other SAP system's column is empty on this row.
+    (components_VV710 for SYS_A, raw_material_misc_VV710 for SYS_B); the other SAP system's column is empty on this row.
     Returns 0.0 when every matching column is empty, and None when two columns have a value (ambiguous).
-    Example: field_value({"not_set_VV216": 25.0}, [("not_set_VV216", "decimal(17,2)")], "VV216") -> 25.0
+    Example: field_value({"unlabelled_VV716": 25.0}, [("unlabelled_VV716", "decimal(17,2)")], "VV716") -> 25.0
     """
     values = [row.get(name) for name, _ in columns if name.split("_")[-1] == sap_field]
     filled = [value for value in values if value is not None]
@@ -309,7 +309,7 @@ def expected_kpi(row, columns, fields):
 
 
 def fields_of(kpi_rows, kpi_name, source_system):
-    """(SAP field, sign) pairs of one KPI in one system. Example: fields_of(rows, "material_costs", "SYS_B") -> [("VV210", -1), ...]"""
+    """(SAP field, sign) pairs of one KPI in one system. Example: fields_of(rows, "material_costs", "SYS_B") -> [("VV710", -1), ...]"""
     return sorted((r["sap_field"], int(r["sign"])) for r in kpi_rows
                   if r["kpi_name"] == kpi_name and r["source_system"] == source_system)
 

@@ -163,7 +163,7 @@ def test_empty_input_gives_empty_versions(spark, lib):
 
 def test_empty_silver_gives_only_the_reserved_members(spark, load_notebook, dims):
     country_dim, _ = dims
-    nb = load_with_library(load_notebook, "nb_dim_customer.Notebook")
+    nb = load_with_library(load_notebook, "nb_build_dim_customer.Notebook")
     column_map = read_sample_csv(spark, "meta_column_map.csv")
     empty_a = read_sample_csv(spark, "kna1_sys_a.csv").limit(0)
     empty_b = read_sample_csv(spark, "kna1_sys_b.csv").limit(0)

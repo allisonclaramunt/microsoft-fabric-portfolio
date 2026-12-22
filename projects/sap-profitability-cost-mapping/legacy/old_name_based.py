@@ -2,12 +2,12 @@
 
 It finds the cost columns by their Silver NAME:
 - SYS_A: an explicit list of Silver column names;
-- SYS_B: every column whose name starts with "material_costs_".
+- SYS_B: every column whose name starts with "matcost_".
 
 Both break silently when the column map is regenerated with new long names: a name that is not
 there any more is simply not added, and the SYS_B sum over "no columns" is 0. Nothing fails, nothing warns.
 
-Example (after the rename of the SYS_B columns to "not_set_VV216" and so on):
+Example (after the rename of the SYS_B columns to "unlabelled_VV716" and so on):
     old_material_costs(df_sys_b, "SYS_B") -> 0 on every row
 """
 
@@ -15,9 +15,9 @@ from functools import reduce
 
 from pyspark.sql import functions as F
 
-SYS_A_MATERIAL_MINUS = ["raw_material_VV200", "purchased_parts_VV205", "components_VV210", "packaging_VV215"]
-SYS_A_MATERIAL_PLUS = ["material_cost_credit_VV290"]
-SYS_B_MATERIAL_PREFIX = "material_costs_"
+SYS_A_MATERIAL_MINUS = ["raw_material_VV700", "purchased_parts_VV705", "components_VV710", "packaging_VV715"]
+SYS_A_MATERIAL_PLUS = ["material_cost_credit_VV790"]
+SYS_B_MATERIAL_PREFIX = "matcost_"
 
 
 def _sum_by_name(df, names):

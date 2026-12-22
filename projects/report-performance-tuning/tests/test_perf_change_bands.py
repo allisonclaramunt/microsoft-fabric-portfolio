@@ -7,7 +7,7 @@ from conftest import number_or_none, price_change_fraction
 
 def test_the_table_has_both_groups_in_slicer_order(bands_nb, band_rows):
     assert [row["band_group"] for row in band_rows].count(bands_nb.VALUE_GROUP) == 6
-    assert [row["band_group"] for row in band_rows].count(bands_nb.PRICE_GROUP) == 7
+    assert [row["band_group"] for row in band_rows].count(bands_nb.PRICE_BAND_SET) == 7
     for group in bands_nb.band_groups(band_rows):
         sorts = [row["band_sort"] for row in band_rows if row["band_group"] == group]
         assert sorts == sorted(sorts)
@@ -47,7 +47,7 @@ def test_limits_lower_included_upper_excluded(bands_nb, band_rows):
 
 def test_zero_and_blank_have_their_own_bands(bands_nb, band_rows):
     value_rows = bands_nb.rows_of_group(band_rows, bands_nb.VALUE_GROUP)
-    price_rows = bands_nb.rows_of_group(band_rows, bands_nb.PRICE_GROUP)
+    price_rows = bands_nb.rows_of_group(band_rows, bands_nb.PRICE_BAND_SET)
     assert bands_nb.bands_of_value(value_rows, 0.0) == ["No change"]
     assert bands_nb.bands_of_value(price_rows, 0.0) == ["No change"]
     assert bands_nb.bands_of_value(price_rows, None) == ["No price on one of the days"]
@@ -57,7 +57,7 @@ def test_zero_and_blank_have_their_own_bands(bands_nb, band_rows):
 
 def test_every_fake_stock_row_lands_in_one_band_per_group(bands_nb, band_rows, stock_changes):
     value_rows = bands_nb.rows_of_group(band_rows, bands_nb.VALUE_GROUP)
-    price_rows = bands_nb.rows_of_group(band_rows, bands_nb.PRICE_GROUP)
+    price_rows = bands_nb.rows_of_group(band_rows, bands_nb.PRICE_BAND_SET)
     landed = {}
     for row in stock_changes:
         value_band = bands_nb.bands_of_value(value_rows, float(row["value_change_eur"]))
@@ -113,7 +113,7 @@ def test_a_missing_zero_band_is_refused(bands_nb):
 
 
 def test_a_zero_band_with_limits_is_refused(bands_nb):
-    definitions = list(bands_nb.BAND_DEFINITIONS) + [(bands_nb.PRICE_GROUP, 8, "Almost no change", -0.001, 0.001, "zero")]
+    definitions = list(bands_nb.BAND_DEFINITIONS) + [(bands_nb.PRICE_BAND_SET, 8, "Almost no change", -0.001, 0.001, "zero")]
     with pytest.raises(ValueError) as error:
         bands_nb.build_band_table(definitions)
     message = str(error.value)

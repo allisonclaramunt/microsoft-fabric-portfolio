@@ -309,7 +309,7 @@ def draw_measure_patterns():
          ["The visual evaluated the full cross-join", "of three dimensions; now only the", "combinations that exist, and the",
           "change only where it can matter."]],
         [["3. Moving price", "Local, Local Start,", "Change %"],
-         ["\"one material in one plant\" first,", "on every row; last day searched", "per row (LASTNONBLANK); Change %",
+         ["\"single material and plant\" first,", "on every row; last day searched", "per row (LASTNONBLANK); Change %",
           "runs the check twice"],
          ["last / first snapshot day without", "material and plant filters (the", "same answer for every row); price > 0",
           "first, then the check, once"],

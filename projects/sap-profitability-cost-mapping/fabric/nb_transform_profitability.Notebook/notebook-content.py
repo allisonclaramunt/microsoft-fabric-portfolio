@@ -15,9 +15,9 @@
 # The shared transformation of the profitability data (SAP CO-PA line items) of **one** of the two SAP source systems.
 # The pipeline runs it once for SYS_A and once for SYS_B.
 # 
-# - **Input:** the Silver table of the system. Silver only renames the SAP columns, from the control table `meta.column_map`, to `<long name>_<SAP field>`, for example `not_set_VV216`.
-# - **KPIs from control rows:** `meta.kpi_field` says which SAP value fields make each KPI, per system, and with which sign. Example: material costs of SYS_B = -(VV210 + ... + VV220).
-# - **Picked by SAP field code, never by long name.** A column is found by the code at the end of its name (`_VV216`), so a new long name in `meta.column_map` cannot drop it.
+# - **Input:** the Silver table of the system. Silver only renames the SAP columns, from the control table `meta.column_map`, to `<long name>_<SAP field>`, for example `unlabelled_VV716`.
+# - **KPIs from control rows:** `meta.kpi_field` says which SAP value fields make each KPI, per system, and with which sign. Example: material costs of SYS_B = -(VV710 + ... + VV720).
+# - **Picked by SAP field code, never by long name.** A column is found by the code at the end of its name (`_VV716`), so a new long name in `meta.column_map` cannot drop it.
 # - **Three rules:** an empty value counts as 0; a field with no column logs a warning and the others are still added; two columns for one field stop the run with an error.
 # - **Margins** are built from the KPIs: material margin, net contribution, gross margin.
 # 
@@ -62,19 +62,19 @@ log = logging.getLogger("nb_transform_profitability")
 def sap_field_of(column_name):
     """The SAP field code at the end of a Silver column name.
 
-    Example: sap_field_of("not_set_VV216") -> "VV216"
-             sap_field_of("ex_factory_sales_VV010") -> "VV010"
+    Example: sap_field_of("unlabelled_VV716") -> "VV716"
+             sap_field_of("ex_factory_sales_VV610") -> "VV610"
     """
     return column_name.split("_")[-1]
 
 
-def find_column_by_sap_field(columns, sap_field):
+def column_for_sap_field(columns, sap_field):
     """The one column whose name ends with "_<sap_field>".
 
     Returns None when no column has this SAP field. Raises ValueError when more than one has it,
     because adding both would count the cost twice.
-    Example: find_column_by_sap_field(["not_set_VV216", "packaging_VV215"], "VV216") -> "not_set_VV216"
-             find_column_by_sap_field(["packaging_VV215"], "VV216") -> None
+    Example: column_for_sap_field(["unlabelled_VV716", "packaging_VV715"], "VV716") -> "unlabelled_VV716"
+             column_for_sap_field(["packaging_VV715"], "VV716") -> None
     """
     matches = [name for name in columns if sap_field_of(name) == sap_field]
     if len(matches) > 1:
@@ -97,7 +97,7 @@ def find_column_by_sap_field(columns, sap_field):
 def parse_kpi_rows(kpi_fields_json):
     """The control rows passed by the pipeline, as a list of dicts.
 
-    Example: parse_kpi_rows('[{"kpi_name": "material_costs", "source_system": "SYS_B", "sap_field": "VV216", "sign": -1}]')
+    Example: parse_kpi_rows('[{"kpi_name": "material_costs", "source_system": "SYS_B", "sap_field": "VV716", "sign": -1}]')
              -> [{"kpi_name": "material_costs", ..., "sign": -1}]
     """
     return json.loads(kpi_fields_json)
@@ -106,7 +106,7 @@ def parse_kpi_rows(kpi_fields_json):
 def kpi_fields(kpi_rows, kpi_name, source_system):
     """The (SAP field, sign) pairs of one KPI in one system, in a stable order.
 
-    Example: kpi_fields(rows, "raw_material_costs", "SYS_B") -> [("VV212", -1), ("VV215", -1)]
+    Example: kpi_fields(rows, "raw_material_costs", "SYS_B") -> [("VV712", -1), ("VV715", -1)]
     """
     pairs = [(row["sap_field"], int(row["sign"])) for row in kpi_rows
              if row["kpi_name"] == kpi_name and row["source_system"] == source_system]
@@ -116,7 +116,7 @@ def kpi_fields(kpi_rows, kpi_name, source_system):
 def cast_value_fields(df):
     """SAP value fields (VVxxx) as decimal amounts; a blank text becomes NULL.
 
-    Example: a column "not_set_VV216" with "210.00" and "" -> 210.00 and NULL
+    Example: a column "unlabelled_VV716" with "210.00" and "" -> 210.00 and NULL
     """
     result = df
     for name in df.columns:
@@ -131,12 +131,12 @@ def kpi_column(df, fields, warnings):
 
     - an empty (NULL) value counts as 0;
     - a field with no column is skipped and a warning is added to `warnings` (and logged);
-    - two columns for one field raise ValueError (from find_column_by_sap_field).
-    Example: kpi_column(df, [("VV210", -1), ("VV211", -1)], warnings) -> -(raw_material_other_VV210 + not_set_VV211)
+    - two columns for one field raise ValueError (from column_for_sap_field).
+    Example: kpi_column(df, [("VV710", -1), ("VV711", -1)], warnings) -> -(raw_material_misc_VV710 + unlabelled_VV711)
     """
     total = F.lit(0).cast(AMOUNT_TYPE)
     for sap_field, sign in fields:
-        column_name = find_column_by_sap_field(df.columns, sap_field)
+        column_name = column_for_sap_field(df.columns, sap_field)
         if column_name is None:
             message = "SAP field %s not found in the data: it is not added." % sap_field
             warnings.append(message)
@@ -202,7 +202,7 @@ def add_system_and_year(df, source_system):
 
     Example: period_PERIO "2025007" -> fiscal_year 2025
     """
-    period_column = find_column_by_sap_field(df.columns, "PERIO")
+    period_column = column_for_sap_field(df.columns, "PERIO")
     return (df.withColumn("source_system", F.lit(source_system))
               .withColumn("fiscal_year", F.substring(F.col(period_column), 1, 4).cast("int")))
 

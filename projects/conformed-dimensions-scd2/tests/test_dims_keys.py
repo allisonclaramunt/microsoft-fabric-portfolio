@@ -109,8 +109,8 @@ def test_template_guard_stops_a_copy_with_placeholders(load_notebook):
 
 
 def test_filled_copies_pass_the_guard(load_notebook):
-    customer = load_with_library(load_notebook, "nb_dim_customer.Notebook")
-    country = load_with_library(load_notebook, "nb_dim_country.Notebook")
+    customer = load_with_library(load_notebook, "nb_build_dim_customer.Notebook")
+    country = load_with_library(load_notebook, "nb_build_dim_country.Notebook")
     assert customer.code_column == "CustomerCode"
     assert country.code_column == "CountryCode"
     assert (FABRIC_DIR / "nb_template_dimension.Notebook" / ".platform").exists()

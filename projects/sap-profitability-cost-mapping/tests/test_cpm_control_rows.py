@@ -41,8 +41,8 @@ def test_the_rename_changed_long_names_only():
 def test_sys_b_material_costs_are_the_eleven_agreed_fields():
     fields = [r["sap_field"] for r in inputs.read_kpi_rows()
               if r["kpi_name"] == "material_costs" and r["source_system"] == "SYS_B"]
-    assert fields == ["VV%d" % n for n in range(210, 221)]
-    assert "VV221" not in fields and "VV270" not in fields
+    assert fields == ["VV%d" % n for n in range(710, 721)]
+    assert "VV721" not in fields and "VV770" not in fields
 
 
 def test_sql_seeds_equal_the_csv_files():

@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "slc_work_centre_group",
+  "name": "slc_work_centre_cluster",
   "position": {
     "x": 520,
     "y": 20,
@@ -23,11 +23,11 @@
                       "Entity": "dim_work_centre"
                     }
                   },
-                  "Property": "work_centre_group"
+                  "Property": "work_centre_cluster"
                 }
               },
-              "queryRef": "dim_work_centre.work_centre_group",
-              "nativeQueryRef": "work_centre_group"
+              "queryRef": "dim_work_centre.work_centre_cluster",
+              "nativeQueryRef": "work_centre_cluster"
             }
           ]
         }

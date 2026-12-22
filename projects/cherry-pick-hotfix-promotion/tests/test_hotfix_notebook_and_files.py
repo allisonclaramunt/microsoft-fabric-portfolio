@@ -19,25 +19,25 @@ def notebook():
 # ---------------------------------------------------------------------------
 
 def test_field_found_by_code_whatever_the_description(notebook):
-    columns = ["net_sales_VV010", "direct_material_VV301", "Freight_In_VV302"]
-    assert notebook.find_column_by_sap_field(columns, "VV301") == "direct_material_VV301"
-    assert notebook.find_column_by_sap_field(columns, "vv302") == "Freight_In_VV302"
-    assert notebook.find_column_by_sap_field(columns, "VV303") is None
+    columns = ["net_sales_VV610", "direct_material_VV801", "inbound_freight_VV802"]
+    assert notebook.column_for_sap_field(columns, "VV801") == "direct_material_VV801"
+    assert notebook.column_for_sap_field(columns, "vv802") == "inbound_freight_VV802"
+    assert notebook.column_for_sap_field(columns, "VV803") is None
 
 
 def test_missing_field_is_reported_not_silent(notebook):
-    found, missing = notebook.material_cost_columns(["direct_material_VV301", "scrap_VV303"], notebook.MATERIAL_COST_FIELDS)
-    assert found == ["direct_material_VV301", "scrap_VV303"]
-    assert missing == ["VV302"]
+    found, missing = notebook.material_cost_columns(["direct_material_VV801", "scrap_VV803"], notebook.MATERIAL_COST_FIELDS)
+    assert found == ["direct_material_VV801", "scrap_VV803"]
+    assert missing == ["VV802"]
 
 
 def test_two_columns_with_one_field_code_stop_the_run(notebook):
-    with pytest.raises(ValueError, match="VV301"):
-        notebook.find_column_by_sap_field(["old_name_VV301", "new_name_VV301"], "VV301")
+    with pytest.raises(ValueError, match="VV801"):
+        notebook.column_for_sap_field(["old_name_VV801", "new_name_VV801"], "VV801")
 
 
 def test_field_code_must_be_the_suffix(notebook):
-    assert notebook.find_column_by_sap_field(["VV3010_total"], "VV301") is None
+    assert notebook.column_for_sap_field(["VV8010_total"], "VV801") is None
 
 
 # ---------------------------------------------------------------------------

@@ -19,7 +19,7 @@
 # Builds the Gold profitability fact from the Silver profitability lines of both SAP source systems.
 # 
 # **The hotfix this project promotes** is in `material_cost_columns`: the material cost of `SYS_B` is the sum
-# of three SAP value fields (VV301, VV302, VV303). The first version looked the columns up by their full
+# of three SAP value fields (VV801, VV802, VV803). The first version looked the columns up by their full
 # Silver name; when the column-mapping control table renamed them, it found none and the cost became 0 without an error.
 # The fixed version finds each column by its SAP field code at the end of the name:
 # 
@@ -37,13 +37,13 @@ source_system = "SYS_B"
 
 # CELL ********************
 
-MATERIAL_COST_FIELDS = ["VV301", "VV302", "VV303"]
+MATERIAL_COST_FIELDS = ["VV801", "VV802", "VV803"]
 
 
-def find_column_by_sap_field(columns, field_code):
+def column_for_sap_field(columns, field_code):
     """The one column whose name ends in _<field code>, or None.
 
-    Example: find_column_by_sap_field(["net_sales_VV010", "material_direct_VV301"], "VV301") -> "material_direct_VV301"
+    Example: column_for_sap_field(["net_sales_VV610", "material_direct_VV801"], "VV801") -> "material_direct_VV801"
     """
     matches = [column for column in columns if column.upper().endswith("_" + field_code.upper())]
     if len(matches) > 1:
@@ -54,11 +54,11 @@ def find_column_by_sap_field(columns, field_code):
 def material_cost_columns(columns, field_codes):
     """(columns found, field codes missing) for the material cost fields.
 
-    Example: material_cost_columns(["material_direct_VV301"], ["VV301", "VV302"]) -> (["material_direct_VV301"], ["VV302"])
+    Example: material_cost_columns(["material_direct_VV801"], ["VV801", "VV802"]) -> (["material_direct_VV801"], ["VV802"])
     """
     found, missing = [], []
     for code in field_codes:
-        column = find_column_by_sap_field(columns, code)
+        column = column_for_sap_field(columns, code)
         if column is None:
             missing.append(code)
         else:
@@ -69,7 +69,7 @@ def material_cost_columns(columns, field_codes):
 def material_cost_expression(found_columns):
     """Spark column: minus the sum of the found columns, empty values as 0 (costs are negative in Gold).
 
-    Example: material_cost_expression(["material_direct_VV301"]) -> -(coalesce(material_direct_VV301, 0))
+    Example: material_cost_expression(["material_direct_VV801"]) -> -(coalesce(material_direct_VV801, 0))
     """
     from pyspark.sql import functions as F
 

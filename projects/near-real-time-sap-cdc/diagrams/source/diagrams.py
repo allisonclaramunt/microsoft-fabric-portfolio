@@ -533,7 +533,7 @@ def draw_data_model():
     targets = entity(s, 985, py + 40, 210, "workcentre_targets", [
         "in lh_bronze.data_exchange,", "landed raw from the workbook"], [
         ("Plant", "PL01"),
-        ("WorkCentre", "ASM01"),
+        ("Workstation", "ASM01"),
         ("Mon ... Sun", "hours; blank"),
         ("", "= no target"),
     ], name_w=85)

@@ -9,7 +9,7 @@ Client code and data are confidential, so every name, number and row here is inv
 ![Before and after: cost fields picked by name, then by SAP field code](diagrams/00_at_a_glance.svg)
 
 - **The challenge.** A shared transformation built the material costs of one SAP source system by adding every Silver column whose *name* started with a given prefix. The Silver names come from control tables (rows in a metadata database that tell the pipelines what to do). When those control rows were regenerated with new long names, the prefix matched nothing, the sum over no columns was 0, and the run stayed green.
-- **The fix.** `nb_transform_profitability` finds each KPI field by the **SAP field code** at the end of the Silver name (`not_set_VV216` → `VV216`). Which fields make each KPI, per SAP system and with which sign, is a control table of its own, `meta.kpi_field`. Three rules: an empty value counts as 0; a field with no column logs a warning and the others are still added; two columns for one field stop the run.
+- **The fix.** `nb_transform_profitability` finds each KPI field by the **SAP field code** at the end of the Silver name (`unlabelled_VV716` → `VV716`). Which fields make each KPI, per SAP system and with which sign, is a control table of its own, `meta.kpi_field`. Three rules: an empty value counts as 0; a field with no column logs a warning and the others are still added; two columns for one field stop the run.
 - **The proof.** `nb_reconcile_snapshots` compares the Gold fact before and after the run, column by column and row by row: only the fixed KPI of the fixed SAP system and the margins built on it may move, each margin by exactly the KPI's change, and the other SAP system must stay identical. Before it gives a verdict, it plants five known faults in copies of the "after" snapshot and must find every one.
 - [diagram.md](diagram.md) has the run as a Mermaid chart; [diagrams/source/diagrams.py](diagrams/source/diagrams.py) draws the pictures.
 
@@ -32,14 +32,14 @@ Client code and data are confidential, so every name, number and row here is inv
 
 ![How one KPI field is found](diagrams/03_field_lookup.svg)
 
-- **Field by field.** The table in the picture is the regeneration that broke the name-based version: VV210 to VV220 kept their SAP codes and lost the `material_costs_` prefix. The new lookup finds all eleven under both names; VV221 (trade goods) and VV270 (material overhead) sit in the same table but are not material costs, so they are never added.
+- **Field by field.** The table in the picture is the regeneration that broke the name-based version: VV710 to VV720 kept their SAP codes and lost the `matcost_` prefix. The new lookup finds all eleven under both names; VV721 (trade goods) and VV770 (material overhead) sit in the same table but are not material costs, so they are never added.
 
 ## 4 Data model and control tables
 
 ![Data model: the control tables, the coverage view and the Gold fact](diagrams/04_data_model.svg)
 
 - **`meta.column_map`** has a check constraint: every Silver name ends with `_` plus its SAP field. That one naming rule is all the transformation relies on.
-- **`meta.kpi_field`** has one row per SAP field of a KPI in one SAP system, with sign -1 for costs (stored positive in CO-PA value fields) and +1 for sales and credits. SYS_B material costs are the eleven fields VV210 to VV220.
+- **`meta.kpi_field`** has one row per SAP field of a KPI in one SAP system, with sign -1 for costs (stored positive in CO-PA value fields) and +1 for sales and credits. SYS_B material costs are the eleven fields VV710 to VV720.
 - **`meta.v_kpi_field_coverage`** applies the three rules one step earlier, on the control rows themselves: every KPI field should have exactly one Silver column. A 0 or a 2+ shows up here before a run.
 - **`gold.fact_profitability`** holds one row per CO-PA line item and currency type for both SAP systems: the key, the fiscal year, every Silver column, five KPIs and three margins. A column of the other SAP system is empty on a row.
 - **`data/reconcile_rule.json`** tells the reconciliation which SAP system and which KPI the change is about, which columns follow it, which fiscal year is still open (reported, not compared) and the tolerances.
@@ -48,7 +48,7 @@ Client code and data are confidential, so every name, number and row here is inv
 
 ![The reconciliation: prove the check, then prove the change](diagrams/07_reconcile.svg)
 
-- **Find by code, never by name.** `find_column_by_sap_field(columns, "VV216")` returns the one column ending with `_VV216`, `None` when there is none, and raises when there are two. `kpi_column` adds `sign x coalesce(column, 0)` over the KPI's fields and records a warning for every field it could not find.
+- **Find by code, never by name.** `column_for_sap_field(columns, "VV716")` returns the one column ending with `_VV716`, `None` when there is none, and raises when there are two. `kpi_column` adds `sign x coalesce(column, 0)` over the KPI's fields and records a warning for every field it could not find.
 - **Margins are plain sums,** because costs are negative: material margin = ex-factory sales + material costs; net contribution = material margin + production costs; gross margin = net contribution + fixed production costs.
 - **The reconciliation, in order:** schema (same names, types, order); keys (no row lost or added in a closed year); totals per SAP system, fiscal year and currency type (frozen columns unchanged, and the fixed KPI must have moved); row by row (the other SAP system identical in every column, margins moving by exactly the KPI's change); formulas on every row after the run (KPI equals its SAP fields, never empty; margins add up; raw material never above material).
 - **The check checks itself.** `self_test` runs every check on the real "after" snapshot (0 FAIL expected) and on five planted faults: not deployed, other SAP system changed, one cost field left out, a row lost, a column dropped. Each must give at least one FAIL, or the run ends red: a check that misses a planted fault proves nothing.

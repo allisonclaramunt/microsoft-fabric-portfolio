@@ -18,10 +18,10 @@ table dim_work_centre
 		summarizeBy: none
 		sourceColumn: work_centre_name
 
-	column work_centre_group
+	column work_centre_cluster
 		dataType: string
 		summarizeBy: none
-		sourceColumn: work_centre_group
+		sourceColumn: work_centre_cluster
 
 	partition dim_work_centre = entity
 		mode: directLake

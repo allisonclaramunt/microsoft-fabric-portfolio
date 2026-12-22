@@ -169,7 +169,7 @@
 <line x1="993" y1="695" x2="1187" y2="695" stroke="#2e7d32" stroke-width="1"/>
 <text x="997" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">Plant</text>
 <text x="1082" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PL01</text>
-<text x="997" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">WorkCentre</text>
+<text x="997" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">Workstation</text>
 <text x="1082" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ASM01</text>
 <text x="997" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">Mon ... Sun</text>
 <text x="1082" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">hours; blank</text>

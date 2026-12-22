@@ -353,7 +353,7 @@ def draw_data_model():
     entity(s, 955, 390, 235, "dim_material", ["material (MARA.MATNR)"],
            [("material_name", ""), ("product_group", "")], name_w=110)
     entity(s, 700, 497, 490, "dim_work_centre", ["work centre (CRHD.ARBPL)"],
-           [("work_centre_name", "work_centre_group")], name_w=140)
+           [("work_centre_name", "work_centre_cluster")], name_w=140)
     save_with_notes(s, "04_data_model.svg", [
         "Solid arrows = page buttons on home; dashed = each bookmark to the page it opens. Every page also has a Home button (not drawn).",
         "The model: one fact and four dimensions on the Gold lakehouse; the report binds to it by relative path."], 620)
@@ -520,13 +520,13 @@ def draw_test_plan():
     kinds = ["plain"] * 7 + ["ok"]
     s.table(30, 60, [150, 330, 150, 140, 140, 90, 90], rows, size=12.5, row_kinds=kinds)
     text_line(s, 30, 425, "output_overview: 3 slicers give 3 x 2 / 2 = 3 pairs and one all-together case", 13, 700, "#37474f")
-    names = ["slc_plant", "slc_year", "slc_work_centre_group"]
+    names = ["slc_plant", "slc_year", "slc_work_centre_cluster"]
     for i, name in enumerate(names):
         card(s, 30 + i * 230, 440, 200, 44, [name], kind="existing", size=12)
-    pairs = ["slc_plant + slc_year", "slc_plant + slc_work_centre_group", "slc_year + slc_work_centre_group"]
+    pairs = ["slc_plant + slc_year", "slc_plant + slc_work_centre_cluster", "slc_year + slc_work_centre_cluster"]
     for i, pair in enumerate(pairs):
         card(s, 30 + i * 230, 510, 210 if i else 200, 44, [pair], kind="ok", size=11.5)
-    card(s, 30, 575, 670, 40, ["all together: slc_plant + slc_year + slc_work_centre_group"], kind="ok", size=12)
+    card(s, 30, 575, 670, 40, ["all together: slc_plant + slc_year + slc_work_centre_cluster"], kind="ok", size=12)
     list_card(s, 760, 430, 450, 185, "Why each kind is there", [
         "- a slicer alone can work while a pair blanks a visual",
         "- several values test that totals add up",

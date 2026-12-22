@@ -50,7 +50,7 @@
 <text x="48" y="306" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Local, Local Start,</text>
 <text x="48" y="323" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Change %</text>
 <rect x="230" y="271" width="330" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
-<text x="238" y="289" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">&quot;one material in one plant&quot; first,</text>
+<text x="238" y="289" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">&quot;single material and plant&quot; first,</text>
 <text x="238" y="306" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">on every row; last day searched</text>
 <text x="238" y="323" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">per row (LASTNONBLANK); Change %</text>
 <text x="238" y="340" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">runs the check twice</text>

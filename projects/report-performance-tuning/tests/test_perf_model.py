@@ -70,7 +70,7 @@ def test_price_measures_test_the_price_before_the_expensive_check():
     for name in ("Moving Price Local", "Moving Price Local Start", "Moving Price Change %"):
         fast = compact(INVENTORY[name])
         assert "LASTNONBLANK" not in fast
-        assert re.search(r"IF\(Price\w*>0(&&Price\w*>0)?,IF\(\[OneMaterialInOnePlant\]", fast), name
+        assert re.search(r"IF\(\w*Price\w*>0(&&\w*Price\w*>0)?,IF\(\[SingleMaterialAndPlant\]", fast), name
     assert "LASTNONBLANK" in compact(INVENTORY["Moving Price Local (before)"])
 
 

@@ -9,7 +9,7 @@
 
 # MARKDOWN ********************
 
-# # nb_dim_country
+# # nb_build_dim_country
 # The Gold country dimension, built from `nb_template_dimension`.
 # 
 # - **Grain:** SAP country master T005, one member per country code (LAND1).

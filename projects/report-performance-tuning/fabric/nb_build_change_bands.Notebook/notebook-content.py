@@ -35,7 +35,7 @@ gold_table = "lh_gold.gold.dim_change_band"
 # CELL ********************
 
 VALUE_GROUP = "Stock value change"
-PRICE_GROUP = "Moving price change"
+PRICE_BAND_SET = "Moving price change"
 
 BAND_DEFINITIONS = [
     # band_group,  band_sort, band_name,                         lower,  upper,  band_kind
@@ -45,13 +45,13 @@ BAND_DEFINITIONS = [
     (VALUE_GROUP, 4, "Decrease 250 to 2,500 EUR",                -2500.0, -250.0, "range"),
     (VALUE_GROUP, 5, "Decrease 2,500 EUR or more",               None,   -2500.0, "range"),
     (VALUE_GROUP, 6, "No change",                                None,   None,   "zero"),
-    (PRICE_GROUP, 1, "Up 20 % or more",                          0.20,   None,   "range"),
-    (PRICE_GROUP, 2, "Up 5 to 20 %",                             0.05,   0.20,   "range"),
-    (PRICE_GROUP, 3, "Within 5 % up or down",                    -0.05,  0.05,   "range"),
-    (PRICE_GROUP, 4, "Down 5 to 20 %",                           -0.20,  -0.05,  "range"),
-    (PRICE_GROUP, 5, "Down 20 % or more",                        None,   -0.20,  "range"),
-    (PRICE_GROUP, 6, "No change",                                None,   None,   "zero"),
-    (PRICE_GROUP, 7, "No price on one of the days",              None,   None,   "blank"),
+    (PRICE_BAND_SET, 1, "Up 20 % or more",                          0.20,   None,   "range"),
+    (PRICE_BAND_SET, 2, "Up 5 to 20 %",                             0.05,   0.20,   "range"),
+    (PRICE_BAND_SET, 3, "Within 5 % up or down",                    -0.05,  0.05,   "range"),
+    (PRICE_BAND_SET, 4, "Down 5 to 20 %",                           -0.20,  -0.05,  "range"),
+    (PRICE_BAND_SET, 5, "Down 20 % or more",                        None,   -0.20,  "range"),
+    (PRICE_BAND_SET, 6, "No change",                                None,   None,   "zero"),
+    (PRICE_BAND_SET, 7, "No price on one of the days",              None,   None,   "blank"),
 ]
 
 COLUMNS = ["band_group", "band_sort", "band_name", "lower_value", "upper_value", "band_kind"]

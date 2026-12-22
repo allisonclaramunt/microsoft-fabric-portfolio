@@ -74,21 +74,21 @@ def lane(s, y, title, boxes, kinds):
 def draw_at_a_glance():
     s = Svg(WIDTH, 710, "Before and after: cost fields picked by name, then by SAP field code")
     s.box(30, 60, 240, 96, ["Control rows regenerated", "meta.column_map gives the", "SYS_B value fields new long names:",
-                            "material_costs_VV216 -> not_set_VV216"], kind="existing", size=11.5)
+                            "matcost_VV716 -> unlabelled_VV716"], kind="existing", size=11.5)
     s.arrow([(150, 156), (150, 300)])
-    s.db(30, 302, 240, 150, ["lh_silver (SYS_B)", "rename only, from the", "control rows:", "raw_material_other_VV210,",
-                             "not_set_VV211 ... not_set_VV219,", "material_semi_finished_VV220"], kind="existing", size=11.5)
+    s.db(30, 302, 240, 150, ["lh_silver (SYS_B)", "rename only, from the", "control rows:", "raw_material_misc_VV710,",
+                             "unlabelled_VV711 ... unlabelled_VV719,", "semi_finished_goods_VV720"], kind="existing", size=11.5)
     top_a, _ = lane(s, 60, "Before the fix: columns picked by NAME",
-                    [["Old calculation", "adds every column whose", "name starts with", "material_costs_"],
+                    [["Old calculation", "adds every column whose", "name starts with", "matcost_"],
                      ["The rename reaches it", "the name filter now", "matches no column"],
                      ["Nothing signals it", "no warning, no error,", "the run ends green"],
                      ["Material costs = 0", "on every SYS_B row:", "material margin", "= sales"]],
                     ["existing", "error", "error", "error"])
     top_b, bottom_b = lane(s, 300, "After the fix: columns picked by SAP FIELD CODE",
-                           [["Shared transformation", "finds each field of", "meta.kpi_field by the", "code at the end: _VV216"],
+                           [["Shared transformation", "finds each field of", "meta.kpi_field by the", "code at the end: _VV716"],
                             ["Three rules", "empty value = 0", "missing field = warning", "two columns = error"],
-                            ["All 11 fields found", "VV210 ... VV220,", "whatever the long", "name says"],
-                            ["Material costs back", "-(VV210 + ... + VV220),", "margins built on it"]],
+                            ["All 11 fields found", "VV710 ... VV720,", "whatever the long", "name says"],
+                            ["Material costs back", "-(VV710 + ... + VV720),", "margins built on it"]],
                            ["new", "new", "new", "ok"])
     s.arrow([(270, 350), (285, 350), (285, top_a + 54), (318, top_a + 54)])
     s.arrow([(270, 400), (285, 400), (285, top_b + 54), (318, top_b + 54)])
@@ -181,12 +181,12 @@ def draw_run():
 
 def draw_field_lookup():
     s = Svg(WIDTH, 1060, "How one KPI field is found: by the SAP field code at the end of the Silver name")
-    s.box(70, 70, 300, 76, ["Control row of meta.kpi_field", "material_costs, SYS_B, VV216, sign -1"], kind="new", size=12.5)
+    s.box(70, 70, 300, 76, ["Control row of meta.kpi_field", "material_costs, SYS_B, VV716, sign -1"], kind="new", size=12.5)
     s.arrow([(220, 146), (220, 186)])
-    s.decision(220, 260, 330, 140, ["How many Silver columns", "end with _VV216?"])
+    s.decision(220, 260, 330, 140, ["How many Silver columns", "end with _VV716?"])
     s.box(470, 90, 330, 76, ["0 columns: warning", "logged and returned; the field", "is not added, the others are"],
           kind="plain", size=12)
-    s.box(470, 222, 330, 76, ["1 column: added", "coalesce(not_set_VV216, 0) x -1", "an empty value counts as 0"],
+    s.box(470, 222, 330, 76, ["1 column: added", "coalesce(unlabelled_VV716, 0) x -1", "an empty value counts as 0"],
           kind="new", size=12)
     s.box(470, 354, 330, 76, ["2 or more: error", "the run stops: adding both", "would count the cost twice"],
           kind="error", size=12)
@@ -199,17 +199,17 @@ def draw_field_lookup():
     caption(s, 70, 490, "The rename, field by field (SYS_B, CE1OC02): what each version finds")
     before = {r["source_column"]: r["silver_column"] for r in read_csv("column_map_before_rename.csv") if r["sap_table"] == "CE1OC02"}
     after = {r["source_column"]: r["silver_column"] for r in read_csv("column_map_after_rename.csv") if r["sap_table"] == "CE1OC02"}
-    fields = ["VV%d" % n for n in range(210, 222)] + ["VV270"]
-    rows = [["SAP field", "Silver name before", "Silver name after", "Old: starts with material_costs_", "New: code in meta.kpi_field"]]
+    fields = ["VV%d" % n for n in range(710, 722)] + ["VV770"]
+    rows = [["SAP field", "Silver name before", "Silver name after", "Old: starts with matcost_", "New: code in meta.kpi_field"]]
     for field in fields:
-        if field <= "VV220":
+        if field <= "VV720":
             rows.append([field, before[field], after[field], "before: yes; after: no", "found and added"])
         else:
             rows.append([field, before[field], after[field], "no", "not a material field"])
     kinds = ["plain"] * len(fields)
     s.table(70, 504, [110, 230, 260, 260, 240], rows, size=12, row_kinds=kinds)
-    note(s, 70, 1000, ["VV221 (trade goods) and VV270 (material overhead) are in the data but not in the KPI's control rows: never added.",
-                      "Before the rename the old filter found VV210 ... VV220 by name; after it, none. The new lookup finds them under both names."])
+    note(s, 70, 1000, ["VV721 (trade goods) and VV770 (material overhead) are in the data but not in the KPI's control rows: never added.",
+                      "Before the rename the old filter found VV710 ... VV720 by name; after it, none. The new lookup finds them under both names."])
     s.save(str(OUT / "03_field_lookup.svg"), auto_legend=True)
 
 
@@ -222,11 +222,11 @@ def draw_data_model():
                                  ["sap_table", "CE1OC01, CE1OC02"], ["silver_table", "lh_silver.profitability.<table>"],
                                  ["is_active", "1 = in the run"]], size=12)
     caption(s, 450, 70, "meta.column_map (02)")
-    s.table(450, 82, [150, 230], [["Column", "Meaning"], ["sap_table", "CE1OC02"], ["source_column", "SAP field: VV216"],
-                                  ["silver_column", "<long name>_<field>"], ["", "e.g. not_set_VV216"]], size=12)
+    s.table(450, 82, [150, 230], [["Column", "Meaning"], ["sap_table", "CE1OC02"], ["source_column", "SAP field: VV716"],
+                                  ["silver_column", "<long name>_<field>"], ["", "e.g. unlabelled_VV716"]], size=12)
     caption(s, 870, 70, "meta.kpi_field (03)")
     s.table(870, 82, [130, 200], [["Column", "Meaning"], ["kpi_name", "material_costs, ..."], ["source_system", "SYS_A, SYS_B"],
-                                  ["sap_table", "CE1OC02"], ["sap_field", "VV216 (a code)"], ["sign", "-1 cost, +1 credit"]], size=12)
+                                  ["sap_table", "CE1OC02"], ["sap_field", "VV716 (a code)"], ["sign", "-1 cost, +1 credit"]], size=12)
     s.arrow([(640, 250), (640, 330)], dashed=True, label="name ends with _<sap_field>", label_at=(650, 300), label_anchor="start")
     s.arrow([(1035, 270), (1035, 360), (842, 360)], dashed=True)
     s.box(440, 332, 400, 84, ["meta.v_kpi_field_coverage (03)", "per KPI field: how many Silver columns", "1 = ok, 0 = warning, 2+ = the run stops"],
@@ -236,7 +236,7 @@ def draw_data_model():
     rows = [["Group", "Columns", "Where they come from"],
             ["Key", ["source_system, document_number_BELNR, item_POSNR,", "currency_type_PALEDGER"], "the run and Silver"],
             ["Time", "fiscal_year (from period_PERIO = YYYYPPP)", "computed"],
-            ["Silver columns", ["every Silver column of both SAP systems, raw:", "components_VV210 (SYS_A), not_set_VV216 (SYS_B), ..."],
+            ["Silver columns", ["every Silver column of both SAP systems, raw:", "components_VV710 (SYS_A), unlabelled_VV716 (SYS_B), ..."],
              "lh_silver, unchanged"],
             ["KPIs", ["ex_factory_sales, material_costs, raw_material_costs,", "production_costs, fixed_production_costs"],
              "sign x SAP fields from meta.kpi_field"],
@@ -280,7 +280,7 @@ def draw_tests():
                                             "SYS_A identical in old and new; same columns; snapshots up to date"],
              ["both CO-PA files,", "both column maps"], "yes"],
             ["test_cpm_field_rules", ["empty = 0; missing field = warning, others still added; two columns =",
-                                      "error; long name irrelevant; VV221 / VV270 never added; margins;",
+                                      "error; long name irrelevant; VV721 / VV770 never added; margins;",
                                       "a credit note"], "one-row frames", "yes"],
             ["test_cpm_reconcile", ["0 FAIL on the real snapshots; each of the five planted faults found",
                                     "by its own check; a blind check fails the self-test; open year",
@@ -345,14 +345,14 @@ def draw_margins():
         rows = list(csv.DictReader(handle))
     row = [r for r in rows if r["document_number_BELNR"] == "0000500001" and r["currency_type_PALEDGER"] == "01"][0]
     s = Svg(WIDTH, 820, "One SYS_B row: from SAP value fields to the margins (document 0000500001, currency type 01)")
-    fields = ["VV%d" % n for n in range(210, 222)] + ["VV270"]
+    fields = ["VV%d" % n for n in range(710, 722)] + ["VV770"]
     table = [["SAP field", "Silver column", "Value", "In material costs?"]]
     kinds = []
     for field in fields:
         name = [c for c in row if c.endswith("_" + field) and row[c] != ""]
         name = name[0] if name else [c for c in row if c.endswith("_" + field)][-1]
         value = row[name] or "(empty)"
-        in_kpi = field <= "VV220"
+        in_kpi = field <= "VV720"
         table.append([field, name, value, "yes, x -1" if in_kpi else "no"])
         kinds.append("plain")
     caption(s, 40, 70, "SAP value fields of the row (Silver names after the rename)")
@@ -360,10 +360,10 @@ def draw_margins():
     x = 700
     caption(s, x, 70, "KPIs: sign x SAP fields from meta.kpi_field")
     caption(s, x, 408, "Margins: plain sums of the KPIs")
-    s.box(x, 82, 500, 70, ["ex_factory_sales", "VV010 x +1 = %s" % row["ex_factory_sales"]], kind="new", size=12.5)
-    s.box(x, 180, 500, 86, ["material_costs", "-(VV210 + VV211 + ... + VV220), empty = 0", "= %s" % row["material_costs"]],
+    s.box(x, 82, 500, 70, ["ex_factory_sales", "VV610 x +1 = %s" % row["ex_factory_sales"]], kind="new", size=12.5)
+    s.box(x, 180, 500, 86, ["material_costs", "-(VV710 + VV711 + ... + VV720), empty = 0", "= %s" % row["material_costs"]],
           kind="new", size=12.5)
-    s.box(x, 294, 500, 70, ["production_costs, fixed_production_costs", "VV300 x -1 = %s,  VV310 x -1 = %s" % (
+    s.box(x, 294, 500, 70, ["production_costs, fixed_production_costs", "VV800 x -1 = %s,  VV810 x -1 = %s" % (
         row["production_costs"], row["fixed_production_costs"])], kind="new", size=12.5)
     s.box(x, 424, 500, 70, ["material_margin = sales + material costs", "%s + (%s) = %s" % (
         row["ex_factory_sales"], row["material_costs"], row["material_margin"])], kind="ok", size=12.5)
@@ -375,7 +375,7 @@ def draw_margins():
     s.arrow([(x + 250, 494), (x + 250, 518)])
     s.arrow([(x + 250, 590), (x + 250, 618)])
     note(s, 40, 740, ["Before the fix the same row had material_costs = 0.00, so its material margin was the full ex-factory sales.",
-                      "VV221 (trade goods) and VV270 (material overhead) sit in the row but are not material costs.",
+                      "VV721 (trade goods) and VV770 (material overhead) sit in the row but are not material costs.",
                       "Fictitious amounts; the figures are read from data/snapshots/after when the diagram is drawn."])
     s.save(str(OUT / "08_margins.svg"), auto_legend=True)
 

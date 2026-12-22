@@ -80,9 +80,9 @@ def draw_framework():
 
     # The dimension notebooks
     s.container(360, 190, 400, 280, "Dimension notebooks (copies of the template)")
-    country_nb = box(s, 380, 230, 360, ["nb_dim_country", "T005 countries with T005T names:",
+    country_nb = box(s, 380, 230, 360, ["nb_build_dim_country", "T005 countries with T005T names:",
                                         "E > D > local, text history on", "structural checks stop the load"], "new")
-    customer_nb = box(s, 380, 365, 360, ["nb_dim_customer", "KNA1 customers, no text block;",
+    customer_nb = box(s, 380, 365, 360, ["nb_build_dim_customer", "KNA1 customers, no text block;",
                                          "country as CountryKey + LAND1", "structural checks stop the load"], "new")
     badge(s, 380, 230, "1")
     badge(s, 380, 365, "2")
@@ -172,8 +172,8 @@ def draw_build_steps():
 
     input_db(rects[1], ["meta.column_map", "the key flag of each", "SAP table field"], "new")
     input_db(rects[2], ["lh_silver.sys_a_<table>", "and sys_b_<table>:", "change rows of both systems"], "existing")
-    input_db(rects[4], ["sys_a_t005t, sys_b_t005t", "country texts", "(nb_dim_country only)"], "existing")
-    input_db(rects[5], ["lh_gold.dim_country", "its member keys", "(nb_dim_customer only)"], "ok")
+    input_db(rects[4], ["sys_a_t005t, sys_b_t005t", "country texts", "(nb_build_dim_country only)"], "existing")
+    input_db(rects[5], ["lh_gold.dim_country", "its member keys", "(nb_build_dim_customer only)"], "ok")
 
     # Outcomes on the right
     stopped = box(s, 1020, mid_y(rects[0]) - 34, 200, ["Copy stopped", "names the parameters that",
@@ -456,9 +456,9 @@ def draw_data_model():
             label_at=(458, 338), label_anchor="start")
     s.arrow([(900, bottom(dq_check)), (900, country[1] - 2)], label="target_table",
             label_at=(908, 338), label_anchor="start")
-    s.arrow([(505, mid_y(t005)), (663, mid_y(t005))], label="nb_dim_country", label_at=(585, mid_y(t005)))
+    s.arrow([(505, mid_y(t005)), (663, mid_y(t005))], label="nb_build_dim_country", label_at=(585, mid_y(t005)))
     s.arrow([(505, mid_y(t005t)), (585, mid_y(t005t)), (585, 560), (663, 560)])
-    s.arrow([(505, mid_y(kna1)), (663, mid_y(kna1))], label="nb_dim_customer", label_at=(585, mid_y(kna1)))
+    s.arrow([(505, mid_y(kna1)), (663, mid_y(kna1))], label="nb_build_dim_customer", label_at=(585, mid_y(kna1)))
     ck, mk = customer_rows["CountryKey"], country_rows["member_key"]
     s.arrow([(1115, ck), (1160, ck), (1160, mk), (1117, mk)], label=["many", "to one"],
             label_at=(1168, (ck + mk) / 2), label_anchor="start")
@@ -493,9 +493,9 @@ def draw_folder_map():
          "every step, via %run", False),
         (2, "nb_template_dimension.Notebook", "the template: FILL IN blocks, optional blocks, guard, guidance",
          "copied once per dimension", False),
-        (2, "nb_dim_country.Notebook", "country dimension from T005 + T005T, text history on",
+        (2, "nb_build_dim_country.Notebook", "country dimension from T005 + T005T, text history on",
          "runs 1st: steps 1 to 9", False),
-        (2, "nb_dim_customer.Notebook", "customer dimension from KNA1, linked to the country",
+        (2, "nb_build_dim_customer.Notebook", "customer dimension from KNA1, linked to the country",
          "runs 2nd: steps 1 to 9", False),
         (1, "sql/", "T-SQL for sqldb_meta: the table first, then the seed rows", "", True),
         (2, "01_meta_column_map.sql", "meta.column_map and the key flags of KNA1, T005, T005T", "step 2", False),
@@ -676,7 +676,7 @@ def draw_harmonise():
 # ------------------------------------------------------------------ 08 text language
 def draw_text_language():
     s = Svg(W, 1100, "Which name a country gets: filled first, then English, German, local; SYS_A before SYS_B")
-    s.container(30, 60, 580, 735, "add_text in nb_dim_country (optional block B)")
+    s.container(30, 60, 580, 735, "add_text in nb_build_dim_country (optional block B)")
     x, w, cx, gap = 50, 340, 220, 28
     steps = [
         ["build_scd2_versions", "one timeline per country, language and system", "(LAND1 + SPRAS + source_system)"],

@@ -197,12 +197,12 @@
 <rect x="904" y="320" width="87.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
 <text x="908" y="332.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">target_table</text>
 <path d="M505,478.0 L663,478.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
-<rect x="534.8" y="460.0" width="100.39999999999999" height="16" fill="#ffffff" opacity="0.92"/>
-<text x="585" y="472.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">nb_dim_country</text>
+<rect x="515.0" y="460.0" width="140.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="585" y="472.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">nb_build_dim_country</text>
 <path d="M505,674.0 L585,674.0 L585,560 L663,560" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
 <path d="M505,887.0 L663,887.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
-<rect x="531.5" y="869.0" width="107.0" height="16" fill="#ffffff" opacity="0.92"/>
-<text x="585" y="881.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">nb_dim_customer</text>
+<rect x="511.7" y="869.0" width="146.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="585" y="881.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">nb_build_dim_customer</text>
 <path d="M1115,978 L1160,978 L1160,464 L1117,464" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="1164" y="703.0" width="34.4" height="16" fill="#ffffff" opacity="0.92"/>
 <text x="1168" y="715.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">many</text>

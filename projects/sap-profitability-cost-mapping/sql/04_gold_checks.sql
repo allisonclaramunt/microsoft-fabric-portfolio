@@ -33,10 +33,10 @@ SELECT source_system,
        COUNT_BIG(*)                                                          AS row_count,
        SUM(CASE WHEN material_costs IS NULL THEN 1 ELSE 0 END)              AS material_empty,
        SUM(CASE WHEN source_system = 'SYS_B' AND ABS(material_costs + (
-                 COALESCE(raw_material_other_VV210, 0) + COALESCE(not_set_VV211, 0) + COALESCE(not_set_VV212, 0)
-               + COALESCE(not_set_VV213, 0) + COALESCE(not_set_VV214, 0) + COALESCE(packaging_material_VV215, 0)
-               + COALESCE(not_set_VV216, 0) + COALESCE(not_set_VV217, 0) + COALESCE(not_set_VV218, 0)
-               + COALESCE(not_set_VV219, 0) + COALESCE(material_semi_finished_VV220, 0))) > 0.005
+                 COALESCE(raw_material_misc_VV710, 0) + COALESCE(unlabelled_VV711, 0) + COALESCE(unlabelled_VV712, 0)
+               + COALESCE(unlabelled_VV713, 0) + COALESCE(unlabelled_VV714, 0) + COALESCE(packaging_material_VV715, 0)
+               + COALESCE(unlabelled_VV716, 0) + COALESCE(unlabelled_VV717, 0) + COALESCE(unlabelled_VV718, 0)
+               + COALESCE(unlabelled_VV719, 0) + COALESCE(semi_finished_goods_VV720, 0))) > 0.005
                 THEN 1 ELSE 0 END)                                           AS material_off,
        SUM(CASE WHEN ABS(material_margin - (ex_factory_sales + material_costs)) > 0.005 THEN 1 ELSE 0 END)   AS material_margin_off,
        SUM(CASE WHEN ABS(net_contribution - (material_margin + production_costs)) > 0.005 THEN 1 ELSE 0 END) AS net_contribution_off,

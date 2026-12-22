@@ -22,7 +22,7 @@
 <text x="48" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_cpm_field_rules</text>
 <rect x="270" y="160" width="560" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
 <text x="278" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">empty = 0; missing field = warning, others still added; two columns =</text>
-<text x="278" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">error; long name irrelevant; VV221 / VV270 never added; margins;</text>
+<text x="278" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">error; long name irrelevant; VV721 / VV770 never added; margins;</text>
 <text x="278" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a credit note</text>
 <rect x="830" y="160" width="250" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
 <text x="838" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one-row frames</text>

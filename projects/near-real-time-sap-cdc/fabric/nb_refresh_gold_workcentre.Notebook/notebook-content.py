@@ -277,7 +277,7 @@ def unpivot_targets(targets):
     for weekday in WEEKDAYS:
         part = targets.select(
             F.col("Plant").alias("plant"),
-            F.col("WorkCentre").alias("work_centre"),
+            F.col("Workstation").alias("work_centre"),
             F.lit(weekday).alias("weekday"),
             F.col(weekday).cast("double").alias("target_hours"),
         )
